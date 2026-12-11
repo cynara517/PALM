@@ -26,7 +26,13 @@ python -m pip install -r requirements.txt
 mkdir -p datasets
 ```
 
-Download and extract the dataset you want from the [public fermentation data collection](https://github.com/cynara517/Towards-Accessible-AI-Research-for-Complex-Batch-Biochemical-Processes/tree/main/data). The loader expects one CSV per dataset directly under `datasets/`, for example `datasets/EP.csv`. Preserve the original batch identifiers, sampling times and variable order. The released tables use `Batch`, `Time(h)`, then `X1` through `X15` for EP or `X11` for the penicillin datasets. The last variable is the quality target.
+To check the installation immediately, run the self-contained example below. It generates 12 synthetic batches shaped like the EP input, trains each downstream task for one CPU epoch, and saves predictions and metrics under a new `results/demo-*/` directory. The demonstration uses generated signals and its scores have no scientific interpretation.
+
+```bash
+python demo.py
+```
+
+The industrial datasets used for the paper are available from the authors on request. For the paper experiments, place the supplied CSVs directly under `datasets/`, for example `datasets/EP.csv`. Preserve the original batch identifiers, sampling times and variable order. Use `Batch`, `Time(h)`, then `X1` through `X15` for EP or `X1` through `X11` for the penicillin datasets. The last variable is the quality target.
 
 | Dataset | Last static observation (hours) |
 | --- | ---: |
