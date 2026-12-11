@@ -23,10 +23,9 @@ Use Python 3.10 or later. From the repository root, install the dependencies and
 
 ```bash
 python -m pip install -r requirements.txt
-mkdir -p datasets
 ```
 
-To check the installation immediately, run the self-contained example below. It generates 12 synthetic batches shaped like the EP input, trains each downstream task for one CPU epoch, and saves predictions and metrics under a new `results/demo-*/` directory. The demonstration uses generated signals and its scores have no scientific interpretation.
+To check the installation immediately, run the self-contained example below. It generates 12 synthetic batches shaped like the EP input, trains each downstream task for one CPU epoch, and saves predictions and metrics under a new `results/demo-*/` directory.
 
 ```bash
 python demo.py
@@ -41,29 +40,6 @@ The industrial datasets used for the paper are available from the authors on req
 | PPO | 6.4 |
 | PPAPC | 6.0 |
 
-## Run an experiment
-
-The following commands prepare EP with reproducible 10% static-stage masking, train the soft sensor with setting S1, and run three-step target and all-variable forecasting with setting F2.
-
-```bash
-python prepare_data.py --datasets EP --missing-ratio 0.10 --seed 42
-python train.py --dataset EP --mode ss
-python train.py --dataset EP --mode forecast --task target_forecast --horizons 3
-python train.py --dataset EP --mode forecast --task all_forecast --horizons 3
-```
-
-For PPAPC soft sensing, use `PPAPC` in the first two commands. For all reported forecast horizons, use `--horizons 3,6,12`. For a short CPU check, add `--ss-epochs 1` or `--forecast-epochs 1`. Training defaults to CPU. The mask seed (`--mask-seed`) and training seed (`--seed`) both default to 42 and can be set independently in `train.py`.
-
-Batches are sorted by identifier and split approximately 70/20/10 into training, validation and test sets. Forecast windows stay inside a single batch. Under `results/`, each task writes its training history, test predictions, batch-level metrics and summary CSVs. Use a separate `--output-dir` for each training seed to retain earlier results.
-
-## Implementation
-
-| Files | Purpose |
-| --- | --- |
-| `prepare_data.py`, `batch_data.py`, `windows.py` | Build static masks, split batches and form within-batch windows. |
-| `phase.py`, `prior.py`, `packing.py` | Fit the phase bases, complete static measurements and assemble model inputs. |
-| `model.py`, `layers.py`, `graphs.py` | Define the predictive model, loss, graph layers and process-specific connectivity. |
-| `settings.py`, `train.py` | Configure and run the paper's downstream tasks. |
 
 ## Citation
 
