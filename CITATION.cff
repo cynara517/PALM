@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accepted paper when using PALM."
+title: "PALM: Phase-Aware Learning for Multitask Fermentation"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Shifan
+  - family-names: Liu
+    given-names: Xinggao
+repository-code: "https://github.com/cynara517/PALM"
+preferred-citation:
+  type: article
+  title: "A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation"
+  authors:
+    - family-names: Chen
+      given-names: Shifan
+    - family-names: Liu
+      given-names: Xinggao
+  journal: "Expert Systems with Applications"
+  notes: "Accepted for publication in 2026."
