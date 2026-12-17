@@ -1,6 +1,8 @@
 # PALM
 
-**Phase-Aware Learning for Multitask Fermentation** uses early measurements from a fermentation batch to estimate product quality and forecast later process variables. This is the implementation accompanying *A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation* by **Shifan Chen and Xinggao Liu**, accepted for publication in *Expert Systems with Applications*.
+[![DOI: 10.1016/j.eswa.2026.135469](https://img.shields.io/badge/DOI-10.1016%2Fj.eswa.2026.135469-blue)](https://doi.org/10.1016/j.eswa.2026.135469)
+
+**Phase-Aware Learning for Multitask Fermentation** uses early measurements from a fermentation batch to estimate product quality and forecast later process variables. This repository accompanies the paper [*A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation*](https://doi.org/10.1016/j.eswa.2026.135469) by **Shifan Chen and Xinggao Liu** in *Expert Systems with Applications*.
 
 ![PALM framework showing the static and dynamic stages, orthogonal representations, static completion, and downstream prediction](framework.png)
 
@@ -43,13 +45,15 @@ The industrial datasets used for the paper are available from the authors on req
 
 ## Citation
 
-Shifan Chen and Xinggao Liu. “A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation.” *Expert Systems with Applications*. Accepted for publication in 2026. A DOI has not yet been assigned.
+Chen, S., & Liu, X. (2026). A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation. *Expert Systems with Applications*, Article 135469. https://doi.org/10.1016/j.eswa.2026.135469
 
 ```bibtex
 @article{chen_palm,
   author  = {Chen, Shifan and Liu, Xinggao},
   title   = {A Unified Time Series Framework via Phase-Aware Mapping for Industrial Fermentation},
   journal = {Expert Systems with Applications},
-  note    = {Accepted for publication in 2026}
+  year    = {2026},
+  pages   = {135469},
+  doi     = {10.1016/j.eswa.2026.135469}
 }
 ```
